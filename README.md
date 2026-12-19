@@ -125,8 +125,6 @@ A contagem do estoque, a baixa automática a cada venda e os alertas são feitos
    Em produção, use as variáveis de ambiente `Gemini__ApiKey` e `Gemini__Model`. O padrão do projeto é `gemini-3.5-flash`, mas os nomes de modelos mudam com frequência: confira o atual no AI Studio.
 3. Reinicie a API. Sem chave configurada, o resto do sistema funciona normalmente e a tela mostra uma mensagem explicando o que falta.
 
-> Nunca coloque a chave no `appsettings.json` nem no frontend. Os limites e os termos de uso do plano gratuito mudam: consulte a documentação do Google.
-
 ## Simulador de pagamentos (cartão e Pix)
 
 O caixa tem um **simulador de pagamentos próprio**, 100% local. Ele **não usa banco, operadora, gateway nem Pix de verdade**, e nenhum dinheiro ou dado sensível trafega. Serve para demonstrar como o backend trata um pagamento de ponta a ponta. O código está em `PagamentoMockService`, exposto por `PagamentosController` (somente perfil **Operador de caixa**).
