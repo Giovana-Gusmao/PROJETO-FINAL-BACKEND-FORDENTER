@@ -1,4 +1,4 @@
-# Gusmão Estoque — controle de estoque com baixa automática no caixa e alertas de reposição
+# Gusmão Estoque — Controle de estoque
 
 ## Descrição do projeto
 
