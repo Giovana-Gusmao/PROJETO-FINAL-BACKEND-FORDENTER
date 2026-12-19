@@ -221,7 +221,3 @@ Códigos de erro: `400` dados inválidos, `401` não autenticado, `403` sem perm
 - Os alertas aparecem no sistema (atualização automática a cada 20 segundos). **O envio de alertas por e-mail não está implementado** nesta versão.
 - Ainda **não** fazem parte: inventário (contagem física), abertura/fechamento de caixa, desconto com autorização do administrador, histórico de alteração de preços, produto com mais de um fornecedor e validade/lote.
 - A foto do produto é informada por URL (não há upload de arquivos).
-
-## Fluxo de trabalho no Git
-
-`main` (produção) ← `develop` (homologação) ← `feature/nome-da-funcionalidade`. Commits pequenos e descritivos, com tag de versão na entrega (ex.: `v1.0.0`).
