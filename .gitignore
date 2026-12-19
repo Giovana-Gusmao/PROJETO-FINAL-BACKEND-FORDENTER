@@ -10,3 +10,4 @@ dist/
 # Segredos locais
 appsettings.Local.json
 .env
+frontend/public/img/antigas/
