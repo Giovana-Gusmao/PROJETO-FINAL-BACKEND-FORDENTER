@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Gusmão Estoque</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060216">
+  <meta name="description" content="Gusmão Estoque: controle de estoque com baixa automática no caixa e alertas de reposição.">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // aplica o tema e o tamanho da letra salvos antes de a tela aparecer (evita "piscar")
+    try {
+      var t = localStorage.getItem('gusmao.tema');
+      if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+      document.documentElement.dataset.tema = t;
+      var f = parseFloat(localStorage.getItem('gusmao.fonte'));
+      if (f) document.documentElement.style.setProperty('--escala', f);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

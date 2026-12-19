@@ -1,0 +1,20 @@
+/** Imagens de produtos incluídas no projeto (pasta public/img/produtos). */
+export const IMAGENS_PRODUTOS: { rotulo: string; url: string }[] = [
+  { rotulo: 'Arroz (Gusmão)', url: 'img/produtos/arroz.png' },
+  { rotulo: 'Suco de laranja (Gusmão)', url: 'img/produtos/suco.png' },
+  { rotulo: 'Detergente (Gusmão)', url: 'img/produtos/detergente-gusmao.png' },
+  { rotulo: 'Sabão em pó (Gusmão)', url: 'img/produtos/sabao-em-po-gusmao.png' },
+  { rotulo: 'Açúcar', url: 'img/produtos/acucar.webp' },
+  { rotulo: 'Banana prata', url: 'img/produtos/banana-prata.webp' },
+  { rotulo: 'Batata', url: 'img/produtos/batata.webp' },
+  { rotulo: 'Detergente', url: 'img/produtos/detergente.webp' },
+  { rotulo: 'Farinha', url: 'img/produtos/farinha.webp' },
+  { rotulo: 'Feijão', url: 'img/produtos/feijao.webp' },
+  { rotulo: 'Laranja', url: 'img/produtos/laranja.webp' },
+  { rotulo: 'Morango', url: 'img/produtos/morango.webp' },
+  { rotulo: 'Óleo de soja', url: 'img/produtos/oleo-soja.webp' },
+  { rotulo: 'Pão francês', url: 'img/produtos/pao-frances.webp' },
+  { rotulo: 'Refrigerante', url: 'img/produtos/refrigerante.webp' },
+  { rotulo: 'Sabão em pó', url: 'img/produtos/sabao-em-po.webp' },
+  { rotulo: 'Sal', url: 'img/produtos/sal.webp' },
+];

@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>EstoqueApi</RootNamespace>
+    <UserSecretsId>e5ed7275-feac-4911-93e0-dd4440122860</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Provider MySQL com suporte ao EF Core 10 (fork do Pomelo). Confirme a versão mais recente no NuGet. -->
+    <PackageReference Include="Microting.EntityFrameworkCore.MySql" Version="10.0.*" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.*">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.*" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.*" />
+  </ItemGroup>
+
+</Project>

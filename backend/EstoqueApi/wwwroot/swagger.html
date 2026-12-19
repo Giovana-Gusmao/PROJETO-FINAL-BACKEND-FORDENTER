@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Estoque &amp; Vendas API - Swagger</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css" />
+  <style>
+    body { margin: 0; }
+    #barra { background: #14342b; color: #fff; padding: 12px 20px; font-family: system-ui, sans-serif; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    #barra input { flex: 1; min-width: 240px; padding: 8px; border-radius: 6px; border: 0; font-family: monospace; }
+    #barra button { padding: 8px 14px; border-radius: 6px; border: 0; background: #ffd23f; font-weight: 600; cursor: pointer; }
+    #barra small { opacity: .8; width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="barra">
+    <strong>Token JWT:</strong>
+    <input id="token" placeholder="Cole aqui o token retornado por POST /api/auth/login" />
+    <button onclick="salvar()">Usar token</button>
+    <button onclick="limpar()">Limpar</button>
+    <small>Faça login em POST /api/auth/login, copie o valor do campo "token" e cole acima. As requisições passam a enviar o cabeçalho Authorization: Bearer.</small>
+  </div>
+  <div id="swagger-ui"></div>
+  <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+  <script>
+    const campo = document.getElementById('token');
+    campo.value = sessionStorage.getItem('jwt') || '';
+    function salvar() { sessionStorage.setItem('jwt', campo.value.trim()); }
+    function limpar() { campo.value = ''; sessionStorage.removeItem('jwt'); }
+    window.ui = SwaggerUIBundle({
+      url: '/openapi/v1.json',
+      dom_id: '#swagger-ui',
+      requestInterceptor: (req) => {
+        const t = sessionStorage.getItem('jwt');
+        if (t) req.headers['Authorization'] = 'Bearer ' + t;
+        return req;
+      }
+    });
+  </script>
+</body>
+</html>
