@@ -15,8 +15,7 @@ namespace EstoqueApi.Controllers;
 public class MovimentacoesController(AppDbContext db, EstoqueService estoque) : ControllerBase
 {
     /// <summary>
-    /// Transforma movimentações no formato de resposta. Atenção: filtros e ordenação devem ser aplicados
-    /// ANTES de chamar este método, porque o EF Core não traduz Where/OrderBy depois de projetar em um record.
+    /// Transforma movimentações no formato de resposta.
     /// </summary>
     public static IQueryable<MovimentacaoResponse> Projetar(AppDbContext db, IQueryable<Movimentacao> q) =>
         q.Select(m => new MovimentacaoResponse(
@@ -48,7 +47,7 @@ public class MovimentacoesController(AppDbContext db, EstoqueService estoque) : 
         return Created($"/api/movimentacoes/{mov.Id}", new { mov.Id, mov.ProdutoId, mov.Quantidade, mov.ValorUnitario, mov.NotaFiscal });
     }
 
-    /// <summary>Estorna uma movimentação (somente Administrador). A original nunca é alterada (RN04).</summary>
+    /// <summary>Estorna uma movimentação (somente Administrador). A original nunca é alterada.</summary>
     [HttpPost("{id:int}/estorno"), Authorize(Roles = Papeis.Administrador)]
     public async Task<ActionResult<object>> Estornar(int id)
     {
