@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 namespace EstoqueApi.Services;
 
 /// <summary>
-/// Concentra as regras de movimentação de estoque (RN01 a RN04, RN10 a RN13).
+/// Concentra as regras de movimentação de estoque.
 /// Nenhum método daqui chama SaveChanges sozinho quando é usado por outro serviço:
 /// quem orquestra (ex.: venda) grava tudo de uma vez, em uma única transação.
 /// </summary>
@@ -29,7 +29,6 @@ public class EstoqueService(AppDbContext db)
         await AtualizarAlertasAsync(p, anterior);
     }
 
-    // RN11 a RN13: alerta só nasce quando o estoque CRUZA o limite e fecha sozinho quando volta a ficar acima dele.
     private async Task AtualizarAlertasAsync(Produto p, decimal anterior)
     {
         var atual = p.EstoqueAtual;
