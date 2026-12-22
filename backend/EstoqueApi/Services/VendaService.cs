@@ -72,7 +72,7 @@ public class VendaService(AppDbContext db, EstoqueService estoque)
         var saidas = await db.Movimentacoes
             .Where(m => m.VendaId == vendaId && m.Tipo == TipoMovimentacao.Saida).ToListAsync();
         foreach (var saida in saidas)
-            await estoque.PrepararEstornoAsync(saida, usuarioId, viaCancelamentoDeVenda: true); // RN07
+            await estoque.PrepararEstornoAsync(saida, usuarioId, viaCancelamentoDeVenda: true);
 
         venda.Status = StatusVenda.Cancelada;
         venda.CanceladaEm = DateTime.UtcNow;
