@@ -21,7 +21,6 @@ function classeReconhecimento(): any {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-/** Quebra o texto em frases curtas: o Chrome corta falas muito longas. */
 function dividirTexto(texto: string, max = 200): string[] {
   const frases = texto.match(/[^.!?;:]+[.!?;:]?/g) ?? [texto];
   const partes: string[] = [];
