@@ -19,7 +19,7 @@ public class VendaService(AppDbContext db, EstoqueService estoque)
             if (cpf.Length != 11) throw new RegraNegocioException("O CPF do cliente deve ter 11 números.");
         }
 
-        // Se o mesmo produto foi bipado duas vezes, somamos as quantidades.
+        // Se o mesmo produto foi bipado duas vezes, a quantidade é soamda.
         var agrupados = r.Itens.GroupBy(i => i.ProdutoId)
             .Select(g => new { ProdutoId = g.Key, Quantidade = g.Sum(x => x.Quantidade) }).ToList();
         var ids = agrupados.Select(a => a.ProdutoId).ToList();
@@ -34,7 +34,7 @@ public class VendaService(AppDbContext db, EstoqueService estoque)
             if (!p.Ativo) throw new RegraNegocioException($"O produto '{p.Nome}' está inativo e não pode ser vendido.");
 
             var qtd = EstoqueService.ValidarQuantidade(p, item.Quantidade);
-            await estoque.AplicarAsync(p, TipoMovimentacao.Saida, qtd); // RN01 + alertas
+            await estoque.AplicarAsync(p, TipoMovimentacao.Saida, qtd);
 
             venda.Itens.Add(new ItemVenda { Produto = p, Quantidade = qtd, PrecoUnitario = p.PrecoVenda, CustoUnitario = p.PrecoCusto });
             db.Movimentacoes.Add(new Movimentacao
@@ -60,7 +60,7 @@ public class VendaService(AppDbContext db, EstoqueService estoque)
         }
 
         db.Vendas.Add(venda);
-        await db.SaveChangesAsync(); // RN05: venda, itens, saídas, alertas e saldos são gravados juntos (tudo ou nada)
+        await db.SaveChangesAsync();
         return venda;
     }
 
